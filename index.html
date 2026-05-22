@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplement Sourcing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <button class="back-button" onclick="window.history.back()" aria-label="Go back">← Back</button>
+            <h1 class="logo">Supplement Sourcing</h1>
+            <p class="tagline">Personalised supplement recommendations from your pharmacist</p>
+        </div>
+    </header>
+
+    <!-- Main Section -->
+    <section class="main">
+        <div class="main-container">
+            <!-- Left Sidebar -->
+            <aside class="sidebar sidebar-left">
+                <div class="steps-navigation">
+                    <div class="step-item active" data-step="1">
+                        <div class="step-circle">1</div>
+                        <div class="step-text">
+                            <div class="step-title">Your Information</div>
+                        </div>
+                    </div>
+                    <div class="step-item" data-step="2">
+                        <div class="step-circle">2</div>
+                        <div class="step-text">
+                            <div class="step-title">Health Details</div>
+                        </div>
+                    </div>
+                    <div class="step-item" data-step="3">
+                        <div class="step-circle">3</div>
+                        <div class="step-text">
+                            <div class="step-title">Budget</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Form Container -->
+            <div class="form-container">
+                <form id="supplementForm" class="form">
+                    <!-- Step 1: Your Information -->
+                    <div class="form-step active" data-step="1">
+                        <div class="section-header">
+                            <div class="section-icon">👤</div>
+                            <div>
+                                <h3>Your Information</h3>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="name">Full Name <span class="required">*</span></label>
+                            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-next" onclick="goToStep(2)">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Health Details -->
+                    <div class="form-step" data-step="2">
+                        <div class="section-header">
+                            <div class="section-icon">🏥</div>
+                            <div>
+                                <h3>Health Details</h3>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="goals">Health Goals <span class="required">*</span></label>
+                            <textarea id="goals" name="goals" placeholder="e.g., Improve energy, better sleep, joint health" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="medications">Current Medications <span class="required">*</span></label>
+                            <textarea id="medications" name="medications" placeholder="List any medications you're taking" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="allergies">Allergies</label>
+                            <textarea id="allergies" name="allergies" placeholder="e.g., Nuts, shellfish, gluten"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-prev" onclick="goToStep(1)">Back</button>
+                            <button type="button" class="btn-next" onclick="goToStep(3)">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Budget -->
+                    <div class="form-step" data-step="3">
+                        <div class="section-header">
+                            <div class="section-icon">💰</div>
+                            <div>
+                                <h3>Budget</h3>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="budget">Budget Range <span class="required">*</span></label>
+                            <select id="budget" name="budget" required>
+                                <option value="">Select a budget range</option>
+                                <option value="under-50">Under €50/month</option>
+                                <option value="50-100">€50-€100/month</option>
+                                <option value="100-200">€100-€200/month</option>
+                                <option value="200-plus">€200+/month</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notes">Additional Notes</label>
+                            <textarea id="notes" name="notes" placeholder="Any other information?"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="btn-reset">Reset</button>
+                            <button type="submit" class="btn-submit">Submit</button>
+                        </div>
+
+                        <p class="form-message" id="formMessage"></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Supplement Sourcing. Not medical advice. Consult your healthcare provider.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
